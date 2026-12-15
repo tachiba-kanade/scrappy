@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+httpx
+beautifulsoup4
+lxml
+python-dotenv
+jinja2
+pytest
+pytest-asyncio
+pydantic-settings
+Pillow
+ImageHash

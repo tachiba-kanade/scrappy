@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Scapper</title>
+    <link rel="stylesheet" href="/static/index.css">
+    <script src="/static/index.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <h1>scapper.</h1>
+      </header>
+
+      <form class="search" id="search" role="search">
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.2 15.2 5 5" />
+          </svg>
+        </button>
+        <input id="query" type="search" name="q" aria-label="Search media" placeholder="Search anything…" autocomplete="off" required>
+      </form>
+
+      <div class="toolbar" id="filters">
+        <fieldset class="media-types">
+          <legend class="visually-hidden">Media type</legend>
+          <label><input class="visually-hidden" type="radio" name="kind" value="all" checked><span>All media</span></label>
+          <label><input class="visually-hidden" type="radio" name="kind" value="image"><span>Photos</span></label>
+          <label><input class="visually-hidden" type="radio" name="kind" value="video"><span>Videos</span></label>
+        </fieldset>
+
+        <details class="sources" id="sources">
+          <summary>Sources</summary>
+          <fieldset class="source-menu">
+            <legend class="visually-hidden">Filter by source</legend>
+            <label><input type="radio" name="source" value="all" checked> All sources</label>
+            <label><input type="radio" name="source" value="openverse"> Openverse</label>
+            <label><input type="radio" name="source" value="wikimedia"> Wikimedia Commons</label>
+          </fieldset>
+        </details>
+      </div>
+
+      <p class="search-note" id="search-note" role="status"></p>
+
+      <section class="gallery" aria-label="Media previews">
+        <figure class="preview" data-kind="image" data-source="openverse">
+          <div class="preview-tile preview-photo" aria-hidden="true">
+            <div class="preview-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="6" width="22" height="20" rx="3" />
+                <circle cx="12" cy="12.5" r="1.5" />
+                <path d="m5 22 5.5-5.5 4 4 5.5-6 7 7.5" />
+              </svg>
+            </div>
+          </div>
+          <figcaption>Photo preview</figcaption>
+        </figure>
+
+        <figure class="preview" data-kind="video" data-source="wikimedia">
+          <div class="preview-tile preview-video" aria-hidden="true">
+            <div class="preview-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="7" width="22" height="18" rx="3" />
+                <path d="m14 12 6 4-6 4z" />
+              </svg>
+            </div>
+          </div>
+          <figcaption>Video preview</figcaption>
+        </figure>
+
+        <p class="empty-state" id="empty-state" role="status" hidden>No previews match these filters.</p>
+      </section>
+    </main>
+  </body>
+</html>
