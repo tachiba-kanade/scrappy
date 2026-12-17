@@ -1,14 +1,22 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+import httpx
+from app.db import session
+from app.db.session import sessions, get_http_client
+from fastapi import FastAPI, Depends, HTTPException
+
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+
+
 
 APP_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="Scappy",
     version="0.1.0",
+    sessions = sessions
 )
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
 
@@ -21,3 +29,10 @@ def index() -> FileResponse:
 @app.get("/health")
 def health():
     return {"message": "The scappy is up and running"}
+
+
+#current search is only query later can be images and colors 
+@app.get("/api/search")
+def search():
+    pass
+
